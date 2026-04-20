@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廍子國小 | 體育課表戰情室</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar collapsed" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text-group">
+                        <h1 class="logo-text">廍子國小</h1>
+                        <small class="logo-subtext">PE Center</small>
+                    </div>
+                </div>
+                <button id="toggle-sidebar" class="toggle-btn">
+                    <span class="arrow-icon">❮</span>
+                </button>
+            </div>
+            <nav>
+                <div class="nav-item active" data-view="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="nav-text">全校總覽</span>
+                </div>
+                <div class="nav-item" data-view="teachers">
+                    <span class="icon">👤</span>
+                    <span class="nav-text">師資查詢</span>
+                </div>
+                <div class="nav-item" data-view="venues">
+                    <span class="icon">🏟️</span>
+                    <span class="nav-text">場地狀態</span>
+                </div>
+                <div class="nav-item" data-view="settings">
+                    <span class="icon">⚙️</span>
+                    <span class="nav-text">系統設定</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-badge">系統在線</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <div class="school-brand">
+                        <span class="school-name">臺中市北屯區廍子國民小學</span>
+                        <span class="school-en">BuZi Elementary School</span>
+                    </div>
+                    <div class="title-group">
+                        <h2>全校體育課負載總覽</h2>
+                        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                            <p style="margin: 0;">即時監測全校老師排課分佈與場地負荷</p>
+                            <div class="week-selector-container" style="display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.1); padding: 4px 15px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.5);">
+                                <span style="font-size: 0.9rem; font-weight: 600; color: var(--gold);">學期週次：</span>
+                                <select id="week-selector" class="glass-select" style="padding: 0; font-size: 0.9rem; border: none; background: transparent; height: auto;">
+                                    <!-- JS will populate -->
+                                </select>
+                                <span id="sync-status" style="font-size: 0.75rem; color: #4ade80;">(已連線)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="header-widgets-top">
+                        <!-- Weather Widget -->
+                        <div class="weather-widget" id="weather-hub">
+                            <div class="weather-top-label">
+                                <span class="weather-location">北屯區</span>
+                            </div>
+                            <div class="weather-info-row">
+                                <div class="weather-main-brief">
+                                    <span class="weather-icon">☀️</span>
+                                    <span class="temp">28°C</span>
+                                </div>
+                                <div class="weather-divider"></div>
+                                <div class="weather-grid-mini">
+                                    <div class="w-item-mini">
+                                        <span class="w-label">空品</span>
+                                        <span class="w-value green" id="aqi-val">32 良好</span>
+                                    </div>
+                                    <div class="w-item-mini">
+                                        <span class="w-label">紫外線</span>
+                                        <span class="w-value orange" id="uv-val">6 高量</span>
+                                    </div>
+                                    <div class="w-item-mini">
+                                        <span class="w-label">降雨率</span>
+                                        <span class="w-value" id="rain-val">10%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="time-widget">
+                            <div id="current-date" class="date-label">2024年04月19日</div>
+                            <div id="current-time" class="time-label-big">20:57:48</div>
+                        </div>
+                    </div>
+
+                    <div class="header-stats">
+                        <div class="stat-card gold">
+                            <span class="label">今日課程 (總計/剩餘)</span>
+                            <div class="stat-value-group">
+                                <span class="value" id="today-total-count">0</span>
+                                <span class="separator">/</span>
+                                <span class="value" id="today-remaining-count">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gold">
+                            <span class="label">本週週次</span>
+                            <div class="stat-value-group">
+                                <span class="value" id="current-week-label">-</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gold">
+                            <span class="label">最繁忙場地</span>
+                            <div class="stat-value-group">
+                                <span class="value" id="busiest-venue">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Timetable Section -->
+            <section class="timetable-section view-content" id="view-dashboard">
+                <div class="timetable-controls">
+                    <div class="filter-group">
+                        <span class="filter-label">年級篩選:</span>
+                        <div class="grade-filters" id="grade-filters">
+                            <button class="grade-btn active" data-grade="1">1年級</button>
+                            <button class="grade-btn active" data-grade="2">2年級</button>
+                            <button class="grade-btn active" data-grade="3">3年級</button>
+                            <button class="grade-btn active" data-grade="4">4年級</button>
+                            <button class="grade-btn active" data-grade="5">5年級</button>
+                            <button class="grade-btn active" data-grade="6">6年級</button>
+                            <button class="grade-btn special" id="btn-all-grades">全校顯示</button>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <span class="legend-item"><i class="dot low"></i> 低負載</span>
+                        <span class="legend-item"><i class="dot med"></i> 中負載</span>
+                        <span class="legend-item"><i class="dot high"></i> 高負載</span>
+                    </div>
+                </div>
+
+                <div class="timetable-wrapper">
+                    <table id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>時段</th>
+                                <th>週一</th>
+                                <th>週二</th>
+                                <th>週三</th>
+                                <th>週四</th>
+                                <th>週五</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-body">
+                            <!-- JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Other views placeholders -->
+            <section id="view-teachers" class="view-content hidden">
+                <div class="search-box" style="margin: 2rem 0;">
+                    <input type="text" id="teacher-search" placeholder="輸入老師姓名（支援全名、拼音或模糊搜尋）" style="width: 100%; padding: 1rem; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 1.1rem; outline: none;" />
+                </div>
+                <div class="timetable-section">
+                    <table id="teacher-schedule-table">
+                        <thead>
+                            <tr>
+                                <th>時段</th>
+                                <th>班級</th>
+                                <th>場地</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-schedule-body">
+                            <!-- JS will render rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="view-venues" class="view-content hidden">
+                <div class="timetable-section">
+                    <div class="legend" style="margin-bottom: 1rem;">
+                        <span class="legend-item"><i class="dot low"></i> 低負載</span>
+                        <span class="legend-item"><i class="dot med"></i> 中負載</span>
+                        <span class="legend-item"><i class="dot high"></i> 高負載</span>
+                    </div>
+                    <div class="day-selector" id="heatmap-day-selector" style="margin-bottom: 1.5rem; display: flex; gap: 0.8rem;">
+                        <button class="day-btn active" data-day="Mon">週一</button>
+                        <button class="day-btn" data-day="Tue">週二</button>
+                        <button class="day-btn" data-day="Wed">週三</button>
+                        <button class="day-btn" data-day="Thu">週四</button>
+                        <button class="day-btn" data-day="Fri">週五</button>
+                    </div>
+                    <div class="timetable-wrapper" style="overflow-x: auto;">
+                        <table id="heatmap-table">
+                            <thead>
+                                <tr id="heatmap-header">
+                                    <th>時段</th>
+                                    <!-- venue headers will be injected -->
+                                </tr>
+                            </thead>
+                            <tbody id="heatmap-body">
+                                <!-- rows injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="view-settings" class="view-content hidden">
+                <div class="view-placeholder">
+                    <span class="p-icon">⚙️</span>
+                    <h3>系統設定</h3>
+                    <p>系統版本 v1.5 | 廍子國小專用</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Detail Panel -->
+        <div id="detail-panel" class="detail-panel hidden">
+            <div class="detail-header">
+                <h3 id="detail-time">週一 第 1 節</h3>
+                <button id="close-detail">×</button>
+            </div>
+            <div class="detail-body">
+                <div class="load-indicator">
+                    <span id="detail-count">0</span> 個班上課
+                </div>
+                <ul id="teacher-list">
+                    <!-- JS will populate this -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="data/mockData.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

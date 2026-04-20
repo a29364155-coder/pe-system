@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>師資查詢 | 體育課表系統</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar (reuse same sidebar as index) -->
+        <aside class="sidebar collapsed" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text-group">
+                        <h1 class="logo-text">廍子國小</h1>
+                        <small class="logo-subtext">PE Center</small>
+                    </div>
+                </div>
+                <button id="toggle-sidebar" class="toggle-btn">
+                    <span class="arrow-icon">❮</span>
+                </button>
+            </div>
+            <nav>
+                <div class="nav-item" data-view="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="nav-text">全校總覽</span>
+                </div>
+                <div class="nav-item active" data-view="teachers">
+                    <span class="icon">👤</span>
+                    <span class="nav-text">師資查詢</span>
+                </div>
+                <div class="nav-item" data-view="venues">
+                    <span class="icon">🏟️</span>
+                    <span class="nav-text">場地狀態</span>
+                </div>
+                <div class="nav-item" data-view="settings">
+                    <span class="icon">⚙️</span>
+                    <span class="nav-text">系統設定</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-badge">系統在線</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <div class="school-brand">
+                        <span class="school-name">臺中市北屯區廍子國民小學</span>
+                        <span class="school-en">BuZi Elementary School</span>
+                    </div>
+                    <div class="title-group">
+                        <h2>師資課表查詢</h2>
+                        <p>輸入老師姓名即可快速檢視本週排課</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-widgets-top">
+                        <div class="weather-widget" id="weather-hub">
+                            <div class="weather-top-label"><span class="weather-location">北屯區</span></div>
+                            <div class="weather-info-row">
+                                <div class="weather-main-brief"><span class="weather-icon">☀️</span><span class="temp">28°C</span></div>
+                                <div class="weather-divider"></div>
+                                <div class="weather-grid-mini">
+                                    <div class="w-item-mini"><span class="w-label">空品</span><span class="w-value green" id="aqi-val">32 良好</span></div>
+                                    <div class="w-item-mini"><span class="w-label">紫外線</span><span class="w-value orange" id="uv-val">6 高量</span></div>
+                                    <div class="w-item-mini"><span class="w-label">降雨率</span><span class="w-value" id="rain-val">10%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-widget">
+                            <div id="current-date" class="date-label"></div>
+                            <div id="current-time" class="time-label-big"></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="view-content" id="view-teachers">
+                <div class="search-box" style="margin: 2rem 0;">
+                    <input type="text" id="teacher-search" placeholder="輸入老師姓名（支援全名）" />
+                </div>
+                <div class="timetable-section">
+                    <table id="teacher-schedule-table">
+                        <thead>
+                            <tr>
+                                <th>時段</th>
+                                <th>課程</th>
+                                <th>班級</th>
+                                <th>場地</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-schedule-body">
+                            <!-- JS will render rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

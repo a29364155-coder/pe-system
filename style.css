@@ -1,0 +1,1098 @@
+:root {
+    --bg-dark: #0f172a;
+    --sidebar-bg: rgba(15, 23, 42, 0.9);
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --accent-primary: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.3);
+    
+    --load-low: #10b981;
+    --load-med: #f59e0b;
+    --load-high: #ef4444;
+    
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    background: radial-gradient(circle at top right, #1e293b, #0f172a);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    z-index: 100;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+    width: 80px;
+    padding: 2rem 0.5rem;
+}
+
+/* 僅在桌面版（非手機版）收合時隱藏文字 */
+@media (min-width: 769px) {
+    .sidebar.collapsed .logo-text-group,
+    .sidebar.collapsed .nav-text,
+    .sidebar.collapsed .sidebar-footer {
+        display: none;
+    }
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding: 0 0.5rem;
+}
+
+.toggle-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--text-main);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.toggle-btn:hover {
+    background: var(--accent-primary);
+    color: var(--bg-dark);
+}
+
+.sidebar.collapsed .arrow-icon {
+    transform: rotate(180deg);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed .logo-text {
+    opacity: 0;
+    width: 0;
+    pointer-events: none;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent-primary), #818cf8);
+    border-radius: 8px;
+    box-shadow: 0 0 15px var(--accent-glow);
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+nav {
+    flex: 1;
+}
+
+.nav-item {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar.collapsed .nav-item {
+    padding: 12px 0;
+    justify-content: center;
+    gap: 0;
+}
+
+.sidebar.collapsed .nav-item span.icon {
+    margin: 0;
+}
+
+.sidebar.collapsed .nav-item .nav-text {
+    opacity: 0;
+    width: 0;
+    margin-left: 0;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+
+.nav-item.active {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-primary);
+    border-left: 3px solid var(--accent-primary);
+}
+
+.sidebar-footer {
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed .sidebar-footer {
+    opacity: 0;
+    height: 0;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--load-low);
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+    transition: padding 0.4s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-left {
+    flex: 1.8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.title-group h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.title-group p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+/* School Branding */
+.school-brand {
+    display: flex;
+    flex-direction: column;
+    border-left: 3px solid var(--accent-primary);
+    padding-left: 12px;
+    margin-bottom: 5px;
+}
+
+.time-widget {
+    font-variant-numeric: tabular-nums;
+}
+
+.school-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    letter-spacing: 1px;
+}
+
+.school-en {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.header-right {
+    flex: 1.2; /* 稍微增加右側寬度以容納並排資訊 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+/* 將天氣與時間包在一起橫向排列 */
+.header-widgets-top {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.weather-widget {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 8px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 320px;
+}
+
+.weather-top-label {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.weather-location {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 1px 10px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+}
+
+.weather-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.weather-main-brief {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.weather-icon { font-size: 1.2rem; }
+.temp { font-size: 1.3rem; font-weight: 700; color: white; }
+
+.weather-divider {
+    width: 1px;
+    height: 25px;
+    background: rgba(255,255,255,0.1);
+}
+
+.weather-grid-mini {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    justify-content: space-around;
+}
+
+.w-item-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.w-label {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    margin-bottom: 1px;
+}
+
+.w-value {
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.time-widget {
+    text-align: right;
+    padding-left: 25px;
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.date-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+}
+
+.time-label-big {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+.header-stats {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex: 1;
+    max-width: 180px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.stat-card .label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.stat-value-group {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+}
+
+.stat-card .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.stat-card.gold .value#today-total-count {
+    color: #fbbf24; /* 金色 */
+}
+
+.stat-card.gold .value#today-remaining-count {
+    color: #38bdf8; /* 天藍色 */
+}
+
+.stat-card.gold .separator {
+    color: var(--text-dim);
+    font-size: 1.5rem;
+    opacity: 0.5;
+}
+
+/* Grade Filters */
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.grade-filters {
+    display: flex;
+    gap: 8px;
+}
+
+.grade-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-dim);
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    font-family: 'Outfit', sans-serif;
+}
+
+.grade-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.grade-btn.active {
+    background: var(--accent-primary);
+    color: var(--bg-dark);
+    font-weight: 700;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.view-content {
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden { display: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-text-group {
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed .logo-text-group {
+    opacity: 0;
+    width: 0;
+}
+
+.logo-subtext {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+}
+
+/* Timetable Area */
+.timetable-section {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.timetable-controls {
+    display: flex;
+    flex-direction: row; /* 恢復橫向排列 */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.grade-btn.special {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-primary);
+    border-color: rgba(56, 189, 248, 0.3);
+    margin-left: 10px;
+}
+
+.grade-btn.special:hover {
+    background: var(--accent-primary);
+    color: var(--bg-dark);
+}
+
+/* Weather Widget */
+.weather-widget {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-right: 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.weather-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.weather-icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+.temp {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.weather-details {
+    display: flex;
+    gap: 15px;
+}
+
+.w-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.w-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+}
+
+.w-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.w-value.green { color: #10b981; }
+.w-value.orange { color: #f59e0b; }
+.w-value.red { color: #ef4444; }
+
+.search-box input {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: white;
+    width: 300px;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    font-size: 0.85rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+}
+
+.day-btn {
+    padding: 8px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.day-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.day-btn.active {
+    background: #FFD700; /* More vibrant Gold */
+    color: #000;
+    border-color: #FFF;
+    font-weight: 800;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Week Selector Styles */
+.glass-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.glass-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.glass-select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+    transform: translateY(-2px);
+}
+
+.col-total {
+    background: rgba(15, 23, 42, 0.6) !important;
+    color: var(--gold) !important;
+    font-weight: 800 !important;
+    border-left: 2px solid rgba(255, 215, 0, 0.2) !important;
+    font-size: 1.1rem !important;
+}
+
+#heatmap-header th:last-child {
+    background: rgba(255, 215, 0, 0.15) !important;
+    color: var(--gold);
+    border-left: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot.low { background: #10b981; }
+.dot.med { background: #f59e0b; }
+.dot.high { background: #ef4444; }
+
+/* Heatmap & Teacher Table Enhancements */
+#heatmap-table, #teacher-schedule-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1rem;
+}
+
+#heatmap-table th, #heatmap-table td, 
+#teacher-schedule-table th, #teacher-schedule-table td {
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+#heatmap-table th, #teacher-schedule-table th {
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#heatmap-table td {
+    transition: all 0.3s ease;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: default;
+}
+
+#heatmap-table td:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+#heatmap-table td.load-low { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+#heatmap-table td.load-med { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+#heatmap-table td.load-high { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+#teacher-schedule-table tr {
+    transition: background 0.2s ease;
+}
+
+#teacher-schedule-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.search-box input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 20px var(--accent-glow);
+    background: rgba(15, 23, 42, 0.8);
+}
+.dot.med { background: var(--load-med); }
+.dot.high { background: var(--load-high); }
+
+.timetable-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 12px;
+    table-layout: fixed;
+}
+
+th {
+    padding: 15px;
+    text-align: center;
+    color: var(--text-dim);
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+td {
+    height: 100px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 0; /* Important: remove padding from td */
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+/* Wrapper inside td to handle layout */
+.cell-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+td.time-label {
+    background: transparent;
+    cursor: default;
+    border: none;
+}
+
+td:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+td.time-label:hover { transform: none; border: none; box-shadow: none; }
+
+/* Load Indicators */
+.load-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.load-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.load-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+/* Dynamic Classes based on Load */
+.load-low { background: rgba(16, 185, 129, 0.1) !important; color: var(--load-low); border: 1px solid rgba(16, 185, 129, 0.2) !important; }
+.load-med { background: rgba(245, 158, 11, 0.1) !important; color: var(--load-med); border: 1px solid rgba(245, 158, 11, 0.2) !important; }
+.load-high { 
+    background: rgba(239, 68, 68, 0.15) !important; 
+    color: var(--load-high); 
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.1);
+}
+
+/* Detail Panel */
+.detail-panel {
+    position: fixed;
+    right: 30px;
+    top: 30px;
+    bottom: 30px;
+    width: 350px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: -20px 0 50px rgba(0,0,0,0.5);
+    z-index: 1000;
+    padding: 2rem;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.detail-panel.hidden {
+    transform: translateX(calc(100% + 40px));
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+#close-detail {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+#detail-count {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+}
+
+#teacher-list {
+    list-style: none;
+    max-height: calc(100% - 150px);
+    overflow-y: auto;
+}
+
+.teacher-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.venue-tag {
+    font-size: 0.7rem;
+    background: var(--accent-primary);
+    color: var(--bg-dark);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* Responsive Design - Mobile & Tablet */
+@media (max-width: 1024px) {
+    .header-right {
+        flex: 1;
+        align-items: flex-end;
+    }
+    
+    .weather-widget {
+        padding: 6px 12px;
+        gap: 10px;
+    }
+    
+    .weather-details {
+        display: flex !important; /* 強制手機版也顯示 */
+        flex-direction: row;
+        gap: 12px;
+        margin-top: 5px;
+        font-size: 0.75rem;
+    }
+
+    .w-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 80px;
+        max-height: 80px; /* 初始高度 */
+        background: #1e293b !important; /* 強制深藍色背景 */
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 9999;
+        position: relative;
+        border-bottom: 2px solid var(--accent-primary);
+    }
+
+    .sidebar:not(.collapsed) {
+        max-height: 450px; /* 展開高度 */
+    }
+
+    .sidebar-header {
+        height: 80px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+        overflow: visible !important; /* 確保不裁切 */
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0; /* 允許縮放 */
+        flex: 1;
+    }
+
+    .logo-text-group {
+        display: flex !important;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .logo-text {
+        font-size: 1.1rem !important;
+        color: white !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis; /* 如果真的太長則顯示點點點 */
+    }
+
+    .logo-subtext {
+        font-size: 0.6rem !important;
+        display: block !important;
+    }
+
+    .toggle-btn {
+        display: flex !important;
+        background: rgba(255,255,255,0.1);
+        padding: 10px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 20px 0;
+        gap: 10px;
+    }
+
+    .nav-item {
+        display: flex !important;
+        padding: 15px !important;
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+    }
+
+    .nav-text {
+        opacity: 1 !important;
+        width: auto !important;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 2rem;
+    }
+
+    .header-right {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .header-widgets-top {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .time-widget {
+        padding-left: 15px;
+        border-left: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .time-label-big {
+        font-size: 1.8rem;
+    }
+
+    .header-stats {
+        width: 100%;
+    }
+
+    .stat-card {
+        max-width: none;
+    }
+
+    .timetable-controls {
+        flex-direction: column; /* 手機版強制上下分層 */
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .legend {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 15px;
+        order: -1; /* 讓圖例顯示在按鈕上方 */
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .grade-filters {
+        overflow-x: auto; /* 手機版按鈕可橫向滑動 */
+        width: 100%;
+        padding-bottom: 10px;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .grade-btn {
+        flex-shrink: 0;
+    }
+
+    .timetable-wrapper {
+        margin: 0 -1rem;
+        padding: 0 1rem;
+        overflow-x: auto; /* 核心：課表可橫向滑動 */
+    }
+
+    table {
+        min-width: 600px; /* 確保課表不會壓扁 */
+    }
+
+    .detail-panel {
+        width: 100%;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        height: 70vh;
+        border-radius: 24px 24px 0 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-group h2 {
+        font-size: 1.6rem;
+    }
+
+    .weather-widget {
+        width: 100%;
+        justify-content: center;
+    }
+}
