@@ -85,10 +85,10 @@ if (searchInput) {
 function updateClock() {
     const now = new Date();
     const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
-    
+
     const dateEl = document.getElementById('current-date');
     const timeEl = document.getElementById('current-time');
-    
+
     if (dateEl) dateEl.innerText = now.toLocaleDateString('zh-TW', options);
     if (timeEl) timeEl.innerText = now.toLocaleTimeString('zh-TW', { hour12: false });
 }
@@ -111,7 +111,7 @@ function updateStats() {
                 const gradeNum = getGradeNum(t.class);
                 return activeGrades.has(gradeNum);
             });
-            
+
             const count = filteredTeachers.length;
             totalToday += count;
             if (parseInt(p) >= currentPeriod) {
@@ -126,7 +126,7 @@ function updateStats() {
 
     const totalEl = document.getElementById('today-total-count');
     const remainEl = document.getElementById('today-remaining-count');
-    
+
     if (totalEl) totalEl.innerText = totalToday;
     if (remainEl) remainEl.innerText = remainingToday;
 
@@ -158,47 +158,47 @@ function initSchedule() {
         setInterval(updateWeather, 600000);
         timerInitialized = true;
     }
-    
+
     const tbody = document.getElementById('schedule-body');
     if (!tbody) return;
-    tbody.innerHTML = ''; 
-    
+    tbody.innerHTML = '';
+
     updateStats();
-    
+
     for (let period = 1; period <= 8; period++) {
         const tr = document.createElement('tr');
-        
+
         // 時段標籤
         const tdLabel = document.createElement('td');
         tdLabel.className = 'time-label';
         tdLabel.innerHTML = `<div class="cell-wrapper"><span>第 ${period} 節</span><small style="font-size:0.7rem; opacity:0.6">${getPeriodTime(period)}</small></div>`;
         tr.appendChild(tdLabel);
-        
+
         // 每日課程
         days.forEach(day => {
             const td = document.createElement('td');
             const dayData = mockData[day] || {};
             const allTeachers = dayData[period] || [];
-            
+
             // 根據目前選定的年級進行過濾
             const teachersInClass = allTeachers.filter(t => {
                 const gradeNum = getGradeNum(t.class);
                 return activeGrades.has(gradeNum);
             });
-            
+
             const count = teachersInClass.length;
-            
+
             if (count > 0 && count <= 2) td.classList.add('load-low');
             else if (count > 2 && count <= 5) td.classList.add('load-med');
             else if (count > 5) td.classList.add('load-high');
-            
+
             td.innerHTML = `
                 <div class="cell-wrapper">
                     <div class="load-number">${count}</div>
                     <div class="load-text" style="font-size:0.65rem">${count > 0 ? 'Teachers' : '-'}</div>
                 </div>
             `;
-            
+
             if (count > 0) {
                 td.addEventListener('click', () => showDetail(day, period, teachersInClass));
             } else {
@@ -236,11 +236,11 @@ function showDetail(day, period, teachers) {
     const panel = document.getElementById('detail-panel');
     document.getElementById('detail-time').innerText = `${dayNames[day]} 第 ${period} 節`;
     document.getElementById('detail-count').innerText = teachers.length;
-    
+
     // 更新標籤為「個班上課」
     const statLabel = document.querySelector('.detail-stat .stat-label');
     if (statLabel) statLabel.innerText = '個班上課';
-    
+
     const list = document.getElementById('teacher-list');
     list.innerHTML = '';
 
@@ -252,7 +252,7 @@ function showDetail(day, period, teachers) {
         const gradeA = getGradeNum(a.class);
         const gradeB = getGradeNum(b.class);
         if (gradeA !== gradeB) return gradeA - gradeB;
-        
+
         // 解析班級號碼（數字部分）
         const classA = parseInt(a.class.replace(/[^\d]/g, '')) || 0;
         const classB = parseInt(b.class.replace(/[^\d]/g, '')) || 0;
@@ -290,10 +290,10 @@ async function updateWeather() {
         if (data.success === "true" && data.records && data.records.locations && data.records.locations[0] && data.records.locations[0].location[0]) {
             const location = data.records.locations[0].location[0];
             const weatherElements = location.weatherElement;
-            const wx = weatherElements.find(e => e.elementName === 'Wx').time[0].elementValue[0].value; 
-            const pop = weatherElements.find(e => e.elementName === 'PoP12h').time[0].elementValue[0].value; 
-            const t = weatherElements.find(e => e.elementName === 'T').time[0].elementValue[0].value; 
-            const uvi = weatherElements.find(e => e.elementName === 'UVI').time[0].elementValue[0].value; 
+            const wx = weatherElements.find(e => e.elementName === 'Wx').time[0].elementValue[0].value;
+            const pop = weatherElements.find(e => e.elementName === 'PoP12h').time[0].elementValue[0].value;
+            const t = weatherElements.find(e => e.elementName === 'T').time[0].elementValue[0].value;
+            const uvi = weatherElements.find(e => e.elementName === 'UVI').time[0].elementValue[0].value;
             const tempEl = document.querySelector('.temp');
             const rainEl = document.getElementById('rain-val');
             const iconEl = document.querySelector('.weather-icon');
@@ -326,7 +326,7 @@ if (heatmapBody) {
     heatmapBody.addEventListener('click', (e) => {
         const td = e.target.closest('td');
         if (!td || !td.hasAttribute('data-period')) return;
-        
+
         const period = td.getAttribute('data-period');
         const venue = td.getAttribute('data-venue');
         const day = td.getAttribute('data-day');
@@ -344,7 +344,7 @@ heatmapDayBtns.forEach(btn => {
         heatmapDayBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
     }
-    
+
     btn.addEventListener('click', () => {
         const day = btn.getAttribute('data-day');
         heatmapDayBtns.forEach(b => b.classList.remove('active'));
@@ -357,20 +357,20 @@ function showVenueDetail(period, venue, targetDay) {
     const dayMap = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const today = targetDay || dayMap[new Date().getDay()];
     const dayNameMap = { "Mon": "週一", "Tue": "週二", "Wed": "週三", "Thu": "週四", "Fri": "週五" };
-    
+
     const panel = document.getElementById('detail-panel');
     const timeEl = document.getElementById('detail-time');
     const countEl = document.getElementById('detail-count');
     const list = document.getElementById('teacher-list');
-    
+
     if (!panel || !timeEl || !countEl || !list) return;
 
     timeEl.innerText = `${dayNameMap[today] || '今日'} 第 ${period} 節 - ${venue}`;
     list.innerHTML = '';
-    
+
     const teachers = (mockData[today] && mockData[today][period]) || [];
     const filtered = teachers.filter(t => t.venue === venue || venue.includes(t.venue) || t.venue.includes(venue));
-    
+
     // 排序：先年級後班級
     filtered.sort((a, b) => {
         const gradeA = getGradeNum(a.class);
@@ -382,7 +382,7 @@ function showVenueDetail(period, venue, targetDay) {
     });
 
     countEl.innerText = filtered.length;
-    
+
     if (filtered.length === 0) {
         list.innerHTML = '<li style="opacity: 0.5;">目前無排課</li>';
     } else {
@@ -404,7 +404,7 @@ function showVenueDetail(period, venue, targetDay) {
             list.appendChild(li);
         });
     }
-    
+
     panel.classList.remove('hidden');
 }
 
@@ -435,7 +435,7 @@ async function syncWithCloud(week) {
         week = Math.floor(diffDays / 7) + 1;
         if (week < 1) week = 1;
         if (week > 20) week = 20;
-        
+
         // Update UI
         if (weekSelector) weekSelector.value = week;
         const weekLabel = document.getElementById('current-week-label');
@@ -446,7 +446,7 @@ async function syncWithCloud(week) {
         syncStatus.innerText = "(同步中...)";
         syncStatus.style.opacity = "1";
     }
-    
+
     try {
         const url = `${GAS_URL}?week=${week}`;
         const response = await fetch(url);
@@ -457,7 +457,7 @@ async function syncWithCloud(week) {
             const activeDayBtn = document.querySelector('.day-btn.active');
             const day = activeDayBtn ? activeDayBtn.getAttribute('data-day') : null;
             renderHeatmap(day);
-            
+
             if (syncStatus) {
                 syncStatus.innerText = "(已連線)";
                 syncStatus.style.opacity = "0.6";
